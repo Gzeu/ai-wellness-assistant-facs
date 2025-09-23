@@ -1,12 +1,84 @@
 # AI Wellness Assistant - FACS
 
+[![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://choosealicense.com/licenses/mit/)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
+[![OpenCV](https://img.shields.io/badge/OpenCV-4.8+-red.svg)](https://opencv.org/)
+[![MediaPipe](https://img.shields.io/badge/MediaPipe-0.10+-orange.svg)](https://mediapipe.dev/)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+[![GitHub issues](https://img.shields.io/github/issues/Gzeu/ai-wellness-assistant-facs)](https://github.com/Gzeu/ai-wellness-assistant-facs/issues)
+[![GitHub stars](https://img.shields.io/github/stars/Gzeu/ai-wellness-assistant-facs)](https://github.com/Gzeu/ai-wellness-assistant-facs/stargazers)
+
 AI Wellness Assistant with FACS-based facial analysis using MediaPipe and OpenCV for emotion detection and wellness monitoring.
 
-## Overview
+## 🌟 Features
 
-This project implements a Facial Action Coding System (FACS) based AI wellness assistant that uses computer vision and machine learning to analyze facial expressions and provide wellness insights. The system leverages MediaPipe for facial landmark detection and OpenCV for image processing to identify emotional states and wellness indicators.
+- **🎯 Real-time Facial Analysis**: Process live video streams or static images
+- **🔬 FACS Action Unit Detection**: Identify 17+ key facial action units
+- **😊 Emotion Recognition**: Classify emotions (happiness, sadness, anger, fear, surprise, disgust, neutral)
+- **💡 Wellness Metrics**: Calculate stress levels, fatigue indicators, and overall wellness scores
+- **📹 Multi-format Support**: Works with images, videos, and webcam input
+- **🚀 API Integration**: RESTful API for integration with other applications
+- **⚡ High Performance**: Optimized for real-time processing
 
-## Project Structure
+## 📸 Demo
+
+![FACS Analysis Demo](https://via.placeholder.com/800x400/0366d6/ffffff?text=FACS+Analysis+Demo)
+
+*Real-time facial expression analysis with emotion detection and wellness metrics*
+
+## 🚀 Quick Start
+
+### Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/Gzeu/ai-wellness-assistant-facs.git
+cd ai-wellness-assistant-facs
+
+# Create virtual environment
+python -m venv wellness_env
+source wellness_env/bin/activate  # On Windows: wellness_env\Scripts\activate
+
+# Install dependencies
+pip install -r requirements.txt
+pip install -e .
+```
+
+### Basic Usage
+
+```python
+from src.facs_analyzer import FacsDetector
+from src.facs_analyzer.emotion_classifier import EmotionClassifier
+import cv2
+
+# Initialize components
+detector = FacsDetector()
+emotion_classifier = EmotionClassifier()
+
+# Load image
+image = cv2.imread('path/to/your/image.jpg')
+
+# Detect facial landmarks and action units
+landmarks, action_units = detector.analyze(image)
+
+# Classify emotion
+emotion, confidence = emotion_classifier.predict(action_units)
+
+print(f"Detected emotion: {emotion} (confidence: {confidence:.2f})")
+```
+
+### Webcam Real-time Analysis
+
+```python
+from src.main import WebcamAnalyzer
+
+# Start webcam analysis
+analyzer = WebcamAnalyzer()
+analyzer.start_realtime_analysis()
+```
+
+## 📁 Project Structure
 
 ```
 ai-wellness-assistant-facs/
@@ -44,113 +116,45 @@ ai-wellness-assistant-facs/
 └── README.md
 ```
 
-## Features
+## 🔧 Prerequisites
 
-- **Real-time Facial Analysis**: Process live video streams or static images
-- **FACS Action Unit Detection**: Identify 17+ key facial action units
-- **Emotion Recognition**: Classify emotions (happiness, sadness, anger, fear, surprise, disgust, neutral)
-- **Wellness Metrics**: Calculate stress levels, fatigue indicators, and overall wellness scores
-- **Multi-format Support**: Works with images, videos, and webcam input
-- **API Integration**: RESTful API for integration with other applications
+- **Python**: 3.8+
+- **OpenCV**: 4.5+
+- **MediaPipe**: 0.8+
+- **NumPy**: Latest
+- **scikit-learn**: Latest
+- **Flask**: For API (optional)
 
-## Prerequisites
+## 📊 FACS Action Units Supported
 
-- Python 3.8+
-- OpenCV 4.5+
-- MediaPipe 0.8+
-- NumPy
-- scikit-learn
-- Flask (for API)
+| AU | Name | Description | Emotion Association |
+|----|------|-------------|--------------------|
+| AU1 | Inner Brow Raiser | Surprise, concern | 😯 Surprise |
+| AU2 | Outer Brow Raiser | Surprise, questioning | 🤔 Questioning |
+| AU4 | Brow Lowerer | Anger, concentration | 😠 Anger |
+| AU5 | Upper Lid Raiser | Surprise, fear | 😨 Fear |
+| AU6 | Cheek Raiser | Genuine smile | 😊 Joy |
+| AU7 | Lid Tightener | Squinting | 😑 Concentration |
+| AU9 | Nose Wrinkler | Disgust | 🤢 Disgust |
+| AU10 | Upper Lip Raiser | Disgust, contempt | 🤨 Contempt |
+| AU12 | Lip Corner Puller | Smile | 😄 Happiness |
+| AU14 | Dimpler | Sarcasm | 😏 Sarcasm |
+| AU15 | Lip Corner Depressor | Sadness | 😔 Sadness |
+| AU17 | Chin Raiser | Doubt | 🤷 Doubt |
+| AU20 | Lip Stretcher | Fear | 😰 Fear |
+| AU23 | Lip Tightener | Anger | 😤 Anger |
+| AU25 | Lips Part | Surprise | 😮 Surprise |
+| AU26 | Jaw Drop | Surprise, shock | 😲 Shock |
+| AU45 | Blink | Natural blink | 😌 Neutral |
 
-## Installation
+## 💡 Wellness Metrics
 
-### 1. Clone the Repository
+- **📈 Stress Level**: Based on tension-related AUs (AU4, AU7, AU23)
+- **😴 Fatigue**: Eye-related indicators (AU43, blink frequency)
+- **🎭 Mood Score**: Emotion classification confidence
+- **👁️ Engagement**: Eye gaze and attention metrics
 
-```bash
-git clone https://github.com/Gzeu/ai-wellness-assistant-facs.git
-cd ai-wellness-assistant-facs
-```
-
-### 2. Create Virtual Environment
-
-```bash
-# Create virtual environment
-python -m venv wellness_env
-
-# Activate virtual environment
-# On Windows:
-wellness_env\Scripts\activate
-# On macOS/Linux:
-source wellness_env/bin/activate
-```
-
-### 3. Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### 4. Install the Package
-
-```bash
-pip install -e .
-```
-
-## Dependencies
-
-Create a `requirements.txt` file with the following dependencies:
-
-```
-mediapipe>=0.10.0
-opencv-python>=4.8.0
-numpy>=1.21.0
-scikit-learn>=1.0.0
-flask>=2.0.0
-pillow>=8.3.0
-pandas>=1.3.0
-matplotlib>=3.4.0
-seaborn>=0.11.0
-pytest>=6.2.0
-requests>=2.25.0
-jsonschema>=3.2.0
-```
-
-## Quick Start
-
-### Basic Usage
-
-```python
-from src.facs_analyzer import FacsDetector
-from src.facs_analyzer.emotion_classifier import EmotionClassifier
-import cv2
-
-# Initialize components
-detector = FacsDetector()
-emotion_classifier = EmotionClassifier()
-
-# Load image
-image = cv2.imread('path/to/your/image.jpg')
-
-# Detect facial landmarks and action units
-landmarks, action_units = detector.analyze(image)
-
-# Classify emotion
-emotion, confidence = emotion_classifier.predict(action_units)
-
-print(f"Detected emotion: {emotion} (confidence: {confidence:.2f})")
-```
-
-### Webcam Real-time Analysis
-
-```python
-from src.main import WebcamAnalyzer
-
-# Start webcam analysis
-analyzer = WebcamAnalyzer()
-analyzer.start_realtime_analysis()
-```
-
-## API Usage
+## 🔌 API Usage
 
 Start the Flask API server:
 
@@ -164,21 +168,35 @@ Make requests to analyze images:
 curl -X POST -F "image=@path/to/image.jpg" http://localhost:5000/analyze
 ```
 
-## Configuration
+**Example Response:**
+```json
+{
+  "emotion": "happiness",
+  "confidence": 0.87,
+  "action_units": {
+    "AU6": 0.9,
+    "AU12": 0.8
+  },
+  "wellness_metrics": {
+    "stress_level": 0.2,
+    "fatigue": 0.1,
+    "mood_score": 0.9
+  }
+}
+```
 
-Edit `src/utils/config.py` to customize:
-
-- Detection sensitivity thresholds
-- Emotion classification parameters
-- Wellness scoring weights
-- Output formats
-
-## Testing
+## 🧪 Testing
 
 Run the test suite:
 
 ```bash
 pytest tests/
+```
+
+Run with coverage:
+
+```bash
+pytest tests/ --cov=src --cov-report=html
 ```
 
 Run specific tests:
@@ -187,36 +205,26 @@ Run specific tests:
 pytest tests/test_detector.py -v
 ```
 
-## FACS Action Units Supported
+## ⚙️ Configuration
 
-| AU | Name | Description |
-|----|------|-------------|
-| AU1 | Inner Brow Raiser | Surprise, concern |
-| AU2 | Outer Brow Raiser | Surprise, questioning |
-| AU4 | Brow Lowerer | Anger, concentration |
-| AU5 | Upper Lid Raiser | Surprise, fear |
-| AU6 | Cheek Raiser | Genuine smile |
-| AU7 | Lid Tightener | Squinting |
-| AU9 | Nose Wrinkler | Disgust |
-| AU10 | Upper Lip Raiser | Disgust, contempt |
-| AU12 | Lip Corner Puller | Smile |
-| AU14 | Dimpler | Sarcasm |
-| AU15 | Lip Corner Depressor | Sadness |
-| AU17 | Chin Raiser | Doubt |
-| AU20 | Lip Stretcher | Fear |
-| AU23 | Lip Tightener | Anger |
-| AU25 | Lips Part | Surprise |
-| AU26 | Jaw Drop | Surprise, shock |
-| AU45 | Blink | Natural blink |
+Edit `src/utils/config.py` to customize:
 
-## Wellness Metrics
+- Detection sensitivity thresholds
+- Emotion classification parameters
+- Wellness scoring weights
+- Output formats
 
-- **Stress Level**: Based on tension-related AUs (AU4, AU7, AU23)
-- **Fatigue**: Eye-related indicators (AU43, blink frequency)
-- **Mood Score**: Emotion classification confidence
-- **Engagement**: Eye gaze and attention metrics
+## 📚 Documentation
 
-## Contributing
+- [📖 User Guide](docs/user_guide.md)
+- [🔧 API Documentation](docs/API_documentation.md)
+- [📊 FACS Reference](docs/FACS_reference.md)
+- [🤝 Contributing Guidelines](CONTRIBUTING.md)
+- [🛡️ Security Policy](SECURITY.md)
+
+## 🤝 Contributing
+
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for details.
 
 1. Fork the repository
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
@@ -224,29 +232,43 @@ pytest tests/test_detector.py -v
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## License
+## 📝 License
 
-This project is licensed under the MIT License - see the LICENSE file for details.
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+## 🙏 Acknowledgments
 
-- MediaPipe team for facial landmark detection
-- OpenCV community for computer vision tools
-- FACS research community for facial coding standards
-- Paul Ekman's work on facial expressions and emotions
+- **MediaPipe team** for facial landmark detection
+- **OpenCV community** for computer vision tools
+- **FACS research community** for facial coding standards
+- **Paul Ekman's work** on facial expressions and emotions
 
-## Support
+## 📞 Support
 
 For questions or issues, please:
-1. Check the [documentation](docs/)
-2. Search existing [issues](https://github.com/Gzeu/ai-wellness-assistant-facs/issues)
-3. Create a new issue if needed
+1. 📚 Check the [documentation](docs/)
+2. 🔍 Search existing [issues](https://github.com/Gzeu/ai-wellness-assistant-facs/issues)
+3. 🆕 Create a new issue if needed
+4. 💬 Join our [discussions](https://github.com/Gzeu/ai-wellness-assistant-facs/discussions)
 
-## Roadmap
+## 🗺️ Roadmap
 
-- [ ] Advanced emotion recognition models
-- [ ] Real-time wellness dashboard
-- [ ] Multi-person analysis
-- [ ] Mobile app integration
-- [ ] Cloud deployment options
-- [ ] Integration with wearable devices
+- [ ] **🤖 Advanced emotion recognition models**
+- [ ] **📊 Real-time wellness dashboard**
+- [ ] **👥 Multi-person analysis**
+- [ ] **📱 Mobile app integration**
+- [ ] **☁️ Cloud deployment options**
+- [ ] **⌚ Integration with wearable devices**
+- [ ] **🔒 Privacy-preserving techniques**
+- [ ] **📈 Analytics and reporting features**
+
+## ⭐ Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=Gzeu/ai-wellness-assistant-facs&type=Date)](https://star-history.com/#Gzeu/ai-wellness-assistant-facs&Date)
+
+---
+
+<div align="center">
+  <p>Made with ❤️ by <a href="https://github.com/Gzeu">George Pricop</a></p>
+  <p>If this project helped you, please consider giving it a ⭐!</p>
+</div>
